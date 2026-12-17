@@ -78,13 +78,41 @@
       <span class="filter-bar-label">Filter by</span>
       <button class="filter-btn active" data-cat="all">All projects</button>
       <button class="filter-btn" data-cat="ai">AI · NLP</button>
-      <button class="filter-btn" data-cat="data">Data Engineering</button>
+      <button class="filter-btn" data-cat="data">Data &amp; Analytics</button>
       <button class="filter-btn" data-cat="fullstack">Full-Stack</button>
+      <button class="filter-btn" data-cat="cloud">Cloud</button>
+      <button class="filter-btn" data-cat="dev">Developer Tools</button>
     </div>
 
     <div class="section-divider reveal">Featured work</div>
 
     <div class="projects-grid" id="projects-grid">
+
+      <!-- FEATURED: TRACE -->
+      <article class="project-card featured reveal" data-cat="dev">
+        <div class="project-thumb" style="background:linear-gradient(150deg,#1F4E5F,#3F8F9B)">
+          <div class="project-thumb-pattern"></div>
+          <div class="project-thumb-icon" style="color:#fff;font-size:5.5rem">🧭</div>
+        </div>
+        <div class="project-body">
+          <span class="featured-badge">★ Featured</span>
+          <div class="project-top"><span class="project-cat">Developer Tools · Static Analysis · Git Mining</span><span class="project-year">2026</span></div>
+          <h2 class="project-title">TRACE — Predictive Code Impact Analysis</h2>
+          <p class="project-desc">A VS Code extension that tells developers which files and functions a change is likely to affect. It merges a Python AST dependency graph with a Git co-change graph and ranks results with Optuna-tuned scoring.</p>
+          <ul class="project-highlights">
+            <li>Live sidebar with ranked correlation table, interactive mind-tree and click-to-jump to the exact line</li>
+            <li>AI "Suggest Fix" that opens a diff and applies changes only after the user accepts</li>
+            <li>FastAPI backend with thread-safe graph updates, packaged as an installable .vsix</li>
+          </ul>
+          <div class="project-stack">
+            <span class="stack-badge">TypeScript</span><span class="stack-badge">Python</span><span class="stack-badge">FastAPI</span><span class="stack-badge">NetworkX</span><span class="stack-badge">Optuna</span><span class="stack-badge">VS Code API</span>
+          </div>
+          <div class="project-links">
+            <button class="project-link primary" onclick="openModal('trace')">View details →</button>
+            <a href="https://github.com/chhavisharma0902/TRACE" target="_blank" rel="noopener" class="project-link secondary">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
 
       <!-- FEATURED: ICDE -->
       <article class="project-card featured reveal" data-cat="ai">
@@ -108,6 +136,36 @@
           <div class="project-links">
             <button class="project-link primary" onclick="openModal('icde')">View details →</button>
             <a href="https://github.com/hemakshiyeole01" target="_blank" rel="noopener" class="project-link secondary">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- LEGAL CITATION NETWORK -->
+      <article class="project-card reveal reveal-delay-1" data-cat="data">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#5B4B8A,#8E7CC3)"><div class="project-thumb-pattern"></div><div class="project-thumb-icon" style="color:#fff">🕸️</div></div>
+        <div class="project-body">
+          <div class="project-top"><span class="project-cat">Legal Tech · Data Science</span><span class="project-year">2026</span></div>
+          <h3 class="project-title">Legal Citation Network Analysis of Financial Crimes in India</h3>
+          <p class="project-desc">Analyzes ~26,700 Supreme Court judgments (1950–2024) to build directed citation networks across financial crime domains, showing how legal influence builds in older vs newer areas of law.</p>
+          <div class="project-stack"><span class="stack-badge">Python</span><span class="stack-badge">spaCy</span><span class="stack-badge">NetworkX</span><span class="stack-badge">pandas</span><span class="stack-badge">FastAPI</span></div>
+          <div class="project-links">
+            <button class="project-link primary" onclick="openModal('legalnet')">View details →</button>
+            <a href="https://github.com/hemakshiyeole01/Legal-Citation-Network-Analysis-of-Financial-Crimes-in-India" target="_blank" rel="noopener" class="project-link secondary">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CLOUDVAULT -->
+      <article class="project-card reveal reveal-delay-2" data-cat="cloud">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#4F6FA8,#8FB4E3)"><div class="project-thumb-pattern"></div><div class="project-thumb-icon" style="color:#fff">☁️</div></div>
+        <div class="project-body">
+          <div class="project-top"><span class="project-cat">Cloud Computing · AWS</span><span class="project-year">2026</span></div>
+          <h3 class="project-title">CloudVault: A Secure, Scalable Document Portal on AWS</h3>
+          <p class="project-desc">A web app to upload, store and download files, running on EC2 in a custom VPC behind a load balancer with Auto Scaling. Files live in a private S3 bucket accessed via an IAM role, with no hard-coded keys.</p>
+          <div class="project-stack"><span class="stack-badge">Flask</span><span class="stack-badge">EC2</span><span class="stack-badge">S3</span><span class="stack-badge">ALB</span><span class="stack-badge">Auto Scaling</span><span class="stack-badge">IAM</span></div>
+          <div class="project-links">
+            <button class="project-link primary" onclick="openModal('cloudvault')">View details →</button>
+            <a href="https://github.com/hemakshiyeole01/cloudvault-app" target="_blank" rel="noopener" class="project-link secondary">GitHub ↗</a>
           </div>
         </div>
       </article>
@@ -243,6 +301,9 @@
 <script src="../js/main.js"></script>
 <script>
 const PROJECTS = {
+  trace:      { icon:'🧭', color:'linear-gradient(150deg,#1F4E5F,#3F8F9B)', cat:'Developer Tools · Static Analysis · Git Mining', title:'TRACE — Predictive Code Impact Analysis', desc:'A VS Code extension that tells developers which files and functions a change is likely to affect. It merges a Python AST dependency graph with a Git co-change graph and ranks the results with Optuna-tuned scoring.', highlights:['Live sidebar with a ranked correlation table, an interactive mind-tree and click-to-jump to the exact line','AI Suggest Fix opens a diff and applies changes only after the user accepts','FastAPI backend with thread-safe graph updates','Packaged as an installable .vsix extension'], stack:['TypeScript','Python','FastAPI','NetworkX','Optuna','VS Code API'], github:'https://github.com/chhavisharma0902/TRACE' },
+  legalnet:   { icon:'🕸️', color:'linear-gradient(135deg,#5B4B8A,#8E7CC3)', cat:'Legal Tech · Data Science · Network Analysis', title:'Legal Citation Network Analysis of Financial Crimes in India', desc:'Maps how Supreme Court precedents shape financial crime law. Analyzes about 26,700 Indian Supreme Court judgments (1950-2024) to build directed citation networks across three financial crime domains: Financial Fraud, Corruption and Digital Financial Fraud, with Homicide and Organized Crime as comparison baselines.', highlights:['End-to-end pipeline from raw PDFs to citation graphs, with ontology-based case tagging and Act-context gating to avoid false matches','Resolves AIR, SCC and SCR citations, then runs PageRank and centrality analysis to compare how legal influence builds in older vs newer domains','Older IPC-rooted domains form denser citation networks, while newer IT Act-based digital fraud leans heavily on cross-domain citations','Validated with manual spot-checks (about 92% precision on Financial Fraud), plus a built-in visualization and API layer'], stack:['Python','pdfplumber','spaCy','regex','NetworkX','pandas','pyvis','FastAPI','tqdm'], github:'https://github.com/hemakshiyeole01/Legal-Citation-Network-Analysis-of-Financial-Crimes-in-India' },
+  cloudvault: { icon:'☁️', color:'linear-gradient(135deg,#4F6FA8,#8FB4E3)', cat:'Cloud Computing · AWS · Backend', title:'CloudVault: A Secure, Scalable Document Portal on AWS', desc:'A web app where users upload, store and download files from the browser. It runs on EC2 instances inside a custom VPC behind an Application Load Balancer, with Auto Scaling adding or removing servers as CPU load changes. Files are kept in a private S3 bucket, accessed through an IAM role instead of hard-coded keys.', highlights:['Scalable and highly available: ALB health checks plus an Auto Scaling group across 2 Availability Zones, load-tested successfully','Secure by design: servers accept traffic only from the load balancer, private S3 bucket, least-privilege IAM role and no credentials in code','Data protection and cost saving: S3 versioning plus a lifecycle rule that moves older files to cheaper storage'], stack:['Python','Flask','Boto3','Gunicorn','HTML/CSS/JS','EC2','VPC','S3','IAM','ALB','Auto Scaling','Git/GitHub'], github:'https://github.com/hemakshiyeole01/cloudvault-app' },
   icde:      { icon:'🚨', color:'linear-gradient(150deg,#4A3560,#82659D)', cat:'AI · Reinforcement Learning · LLM', title:'ICDE — Incident Command Decision Environment', desc:'A real-world RL environment where an LLM agent acts as an Emergency Incident Commander handling complex crisis scenarios. Built to the FEMA/ICS framework—the same system used by emergency services globally.', highlights:['OpenAI Gym-compliant environment with full deterministic grading','Multi-level tasks with dense reward shaping across prioritisation, resource efficiency, temporal reasoning, and situational awareness','Containerised LLM inference pipeline for scalable agent evaluation and training','Designed to benchmark real decision-making under uncertainty'], stack:['Python','OpenAI Gym','LLM APIs','Docker','FEMA/ICS','Reinforcement Learning'], github:'https://github.com/hemakshiyeole01' },
   sentiment: { icon:'🧠', color:'linear-gradient(135deg,#DEC0F1,#AA9CED)', cat:'AI · NLP · Streaming', title:'Real-Time Sentiment Analysis System', desc:'A streaming pipeline that ingests live textual data, classifies sentiment, extracts keywords, and visualises trend patterns in real time—built for scale from day one.', highlights:['Kafka-based streaming architecture for high-throughput data ingestion','NLP preprocessing pipeline: tokenisation, stopword removal, lemmatisation','Keyword extraction and sentiment scoring stored in PostgreSQL for efficient querying','Interactive Power BI dashboard monitoring sentiment fluctuations over time'], stack:['Apache Kafka','Python','NLTK / spaCy','PostgreSQL','Power BI','FastAPI'], github:'https://github.com/hemakshiyeole01' },
   legal:     { icon:'⚖️', color:'linear-gradient(135deg,#B99CC8,#82659D)', cat:'AI · NLP · Analytics', title:'Intelligent Legal Case Similarity System', desc:'An NLP-based legal analytics system that retrieves the most semantically similar legal cases using vector representations, helping lawyers and researchers surface relevant precedents faster.', highlights:['Tokenisation, stopword removal, and lemmatisation for standardised legal documents','Sentence-Transformers and FAISS for vector similarity search and case ranking','Year-wise case distribution analytics and frequently occurring legal term extraction','Supports legal research by surfacing meaningful case clusters and patterns'], stack:['Python','HuggingFace Transformers','FAISS','spaCy','Pandas','Matplotlib'], github:'https://github.com/hemakshiyeole01' },
